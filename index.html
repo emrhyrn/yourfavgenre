@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yourfavgenre - Sınırları Aşan Müzik Keşfi</title>
+    <!-- Google Fonts: Plus Jakarta Sans for a modern, sleek look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for elegant minimalist icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <script>
+        // Apply mobile mode immediately to prevent flickering
+        if (localStorage.getItem('yourfavgenre_device') === 'mobile') {
+            document.documentElement.classList.add('mobile-mode'); // We'll apply it to body below, but document element helps too.
+        }
+    </script>
+    <style>
+        .landing-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .landing-logo {
+            font-size: 64px;
+            color: var(--accent);
+            margin-bottom: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .landing-title {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .landing-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 48px;
+        }
+
+        .landing-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border: none;
+            padding: 20px 48px;
+            border-radius: 40px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 30px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .landing-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--accent-glow);
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin-top: 64px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+        }
+
+        .feature-card i {
+            font-size: 32px;
+            color: var(--accent-secondary);
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+    </style>
+</head>
+<body data-page-type="index">
+    <script>
+        if (localStorage.getItem('yourfavgenre_device') === 'mobile') {
+            document.body.classList.add('mobile-mode');
+        }
+    </script>
+    
+    <!-- Device Selector Overlay -->
+    <div id="device-selector" class="device-selector-overlay hidden">
+        <h2 class="device-selector-title">Deneyiminizi Seçin</h2>
+        <p class="device-selector-subtitle">Hangi cihazdan giriyorsunuz? (Bu tercih cihazınıza kaydedilir)</p>
+        <div class="device-cards">
+            <div class="device-card" onclick="selectDevice('pc')">
+                <i class="ph-fill ph-desktop"></i>
+                <h3>Bilgisayar</h3>
+                <p>Masaüstü için optimize edilmiş geniş görünüm.</p>
+            </div>
+            <div class="device-card" onclick="selectDevice('mobile')">
+                <i class="ph-fill ph-device-mobile"></i>
+                <h3>Akıllı Telefon</h3>
+                <p>Telefonunuz için optimize edilmiş mobil uygulama deneyimi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="lang-selector">
+            <button class="lang-btn" data-lang="tr">TR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+        </div>
+        <div class="auth-btns" id="auth-btns">
+            <button class="glass-btn auth-btn" id="nav-login-btn" data-i18n="login">Giriş Yap</button>
+            <button class="glass-btn primary-btn auth-btn" id="nav-signup-btn" data-i18n="signup" style="padding: 10px 24px; font-size: 14px;">Hesap Oluştur</button>
+        </div>
+        <div class="user-profile hidden" id="user-profile">
+            <div class="user-info">
+                <i class="ph-fill ph-user-circle"></i>
+                <span id="user-name-display">Kullanıcı</span>
+            </div>
+            <button class="glass-btn" id="logout-btn" data-i18n="logout" style="padding: 8px 16px; font-size: 13px;">Çıkış Yap</button>
+        </div>
+    </nav>
+
+    <div class="landing-container">
+        <i class="ph-fill ph-planet landing-logo"></i>
+        <h1 class="landing-title">yourfavgenre</h1>
+        <p class="landing-subtitle" data-i18n="landing_subtitle">
+            Müzik zevkini sınırların ötesine taşı. Dünyanın dört bir yanından tam 50 farklı müzik türündeki popüler şarkılara göz atarak favori müzik türünü keşfet.
+        </p>
+        
+        <a href="app.html" class="landing-btn">
+            <span data-i18n="start_exploring">Keşfetmeye Başla</span> <i class="ph-bold ph-arrow-right"></i>
+        </a>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="ph-fill ph-music-notes"></i>
+                <h3 data-i18n="feature_1_title">50 Farklı Tür</h3>
+                <p data-i18n="feature_1_desc">Synthwave'den Klasik müziğe, K-Pop'tan Lofi'ye kadar devasa bir kütüphane.</p>
+            </div>
+            <div class="feature-card">
+                <i class="ph-fill ph-clock"></i>
+                <h3 data-i18n="feature_2_title">Hızlı Önizleme</h3>
+                <p data-i18n="feature_2_desc">Her şarkının en can alıcı kısmını 10 saniye dinleyerek tarzını bul.</p>
+            </div>
+            <div class="feature-card">
+                <i class="ph-fill ph-heart"></i>
+                <h3 data-i18n="feature_3_title">Favorilerini Kaydet</h3>
+                <p data-i18n="feature_3_desc">Beğendiğin şarkıları favorile ve hiçbir zaman kaybetme.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="auth-modal-overlay" class="modal-overlay hidden">
+        <div class="modal-container glass-panel">
+            <button id="close-modal-btn" class="close-btn"><i class="ph ph-x"></i></button>
+            
+            <!-- Login Form -->
+            <div id="login-form-container" class="auth-form-container">
+                <h2 data-i18n="modal_login_title">Giriş Yap</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="login-email" data-i18n="lbl_email" placeholder="E-posta" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="login-password" data-i18n="lbl_password" placeholder="Şifre" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn full-width" data-i18n="btn_modal_login">Giriş Yap</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="no_account">Hesabın yok mu?</span> 
+                    <a href="#" id="switch-to-signup" data-i18n="register_now">Şimdi Kayıt Ol</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form-container" class="auth-form-container hidden">
+                <h2 data-i18n="modal_signup_title">Kayıt Ol</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="signup-name" data-i18n="lbl_name" placeholder="Ad Soyad" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="signup-email" data-i18n="lbl_email" placeholder="E-posta" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="signup-password" data-i18n="lbl_password" placeholder="Şifre" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock-key"></i>
+                        <input type="password" id="signup-confirm-password" data-i18n="lbl_confirm_password" placeholder="Şifre Tekrar" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn full-width" data-i18n="btn_modal_signup">Kayıt Ol</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="have_account">Zaten hesabın var mı?</span> 
+                    <a href="#" id="switch-to-login" data-i18n="login_now">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Device Selector Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedDevice = localStorage.getItem('yourfavgenre_device');
+            const selector = document.getElementById('device-selector');
+            
+            if (!savedDevice) {
+                // Show selector if not set
+                selector.classList.remove('hidden');
+            }
+        });
+
+        function selectDevice(type) {
+            localStorage.setItem('yourfavgenre_device', type);
+            if (type === 'mobile') {
+                document.body.classList.add('mobile-mode');
+            } else {
+                document.body.classList.remove('mobile-mode');
+            }
+            document.getElementById('device-selector').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

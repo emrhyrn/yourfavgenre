@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Mobile-Native UI Styling
+   ========================================================================== */
+
+/* Only apply these styles if body has .mobile-mode */
+body.mobile-mode {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    display: block; /* Remove flex centering */
+}
+
+body.mobile-mode .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 80px); /* Leave room for bottom nav */
+    width: 100vw;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    background: transparent;
+}
+
+/* --- Mobile Navigation & Header --- */
+body.mobile-mode .top-nav {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--glass-border);
+    gap: 12px;
+    z-index: 100;
+}
+
+/* --- Sidebar to Horizontal Top Bar --- */
+body.mobile-mode .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    flex-direction: column;
+    padding: 20px 0 0 0;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--glass-border);
+    background: transparent;
+}
+
+body.mobile-mode .brand {
+    margin-bottom: 16px;
+    margin-right: 0;
+    justify-content: center;
+}
+
+body.mobile-mode .section-title {
+    display: none; /* Hide 'Türler' title to save space */
+}
+
+body.mobile-mode .genres-container {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 20px 16px 20px;
+    align-items: center;
+    scroll-snap-type: x mandatory;
+    margin: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.mobile-mode .genres-container::-webkit-scrollbar {
+    display: none; /* Hide scrollbar completely */
+}
+
+body.mobile-mode .genres-list {
+    flex-direction: row;
+    gap: 12px;
+}
+
+body.mobile-mode .genre-item {
+    white-space: nowrap;
+    scroll-snap-align: start;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px; /* Pill shape */
+}
+
+body.mobile-mode .genre-item.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* --- Main Content --- */
+body.mobile-mode .main-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: auto;
+    padding: 24px 20px;
+    gap: 16px;
+    border: none;
+    background: transparent;
+}
+
+body.mobile-mode .search-bar {
+    width: 100%;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.mobile-mode .content-area {
+    overflow-y: visible; /* Let body scroll */
+    padding: 0 16px 100px 16px; /* Padding bottom for bottom nav */
+}
+
+/* --- Song Grid -> Vertical List View --- */
+body.mobile-mode .song-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.mobile-mode .song-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    gap: 16px;
+    height: auto;
+    background: transparent; /* Flat native look */
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.mobile-mode .song-card:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+}
+
+body.mobile-mode .cover-wrapper {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.mobile-mode .song-info {
+    flex: 1;
+    min-width: 0; /* Important for text truncation in flex child */
+}
+
+body.mobile-mode .song-title {
+    font-size: 15px;
+}
+
+body.mobile-mode .song-artist {
+    font-size: 13px;
+}
+
+/* Actions in List View */
+body.mobile-mode .card-actions {
+    position: static;
+    opacity: 1;
+    transform: none;
+    flex-direction: row;
+    gap: 16px;
+    margin-left: auto;
+}
+
+body.mobile-mode .action-btn {
+    background: transparent;
+    border: none;
+    width: auto;
+    height: auto;
+    font-size: 22px;
+}
+
+/* Play Button adjustments */
+body.mobile-mode .play-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.4); /* Dark tint to make white button pop */
+}
+
+body.mobile-mode .play-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    transform: none;
+    opacity: 1;
+    background: var(--accent); /* Ensure it's a solid purple button */
+    border-radius: 50%;
+    color: white;
+}
+
+body.mobile-mode .song-card.playing .play-btn {
+    opacity: 1;
+}
+
+/* --- Landing Page Mobile Adjustments --- */
+body.mobile-mode .landing-container {
+    height: auto;
+    min-height: 100vh;
+    padding: 60px 24px 60px 24px;
+    justify-content: flex-start;
+}
+
+body.mobile-mode .landing-title {
+    font-size: 42px;
+}
+
+body.mobile-mode .landing-subtitle {
+    font-size: 16px;
+}
+
+body.mobile-mode .features-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Modals */
+body.mobile-mode .modal-container {
+    width: 90%;
+    padding: 30px 20px;
+}
+
+body.mobile-mode .user-info span {
+    display: none; /* Hide username */
+}
+
+/* --- Bottom Navigation Bar (Exclusive to Mobile) --- */
+.mobile-bottom-nav {
+    display: none; /* Hidden by default */
+}
+
+body.mobile-mode .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.bottom-nav-item i {
+    font-size: 24px;
+}
+
+.bottom-nav-item.active {
+    color: var(--text-primary);
+}
+
+.bottom-nav-item.active i {
+    color: var(--accent);
+}
+
+/* --- Device Selector Modal --- */
+.device-selector-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg-base);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.device-selector-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #a0a0a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.device-selector-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.device-cards {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 800px;
+}
+
+@media (max-width: 600px) {
+    .device-cards {
+        flex-direction: column;
+    }
+}
+
+.device-card {
+    flex: 1;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.device-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent);
+}
+
+.device-card i {
+    font-size: 64px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.device-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.device-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}

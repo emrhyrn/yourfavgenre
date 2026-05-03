@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yourfavgenre - Müzik Keşfi</title>
+    <meta name="description" content="Yeni şarkılar keşfedin. Her türden en iyi şarkıları 10 saniye dinleyin ve büyülenin.">
+    <!-- Google Fonts: Plus Jakarta Sans for a modern, sleek look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for elegant minimalist icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <script>
+        // Apply mobile mode immediately to prevent flickering
+        if (localStorage.getItem('yourfavgenre_device') === 'mobile') {
+            document.documentElement.classList.add('mobile-mode');
+        }
+    </script>
+</head>
+<body data-page-type="app">
+    <script>
+        if (localStorage.getItem('yourfavgenre_device') === 'mobile') {
+            document.body.classList.add('mobile-mode');
+        }
+    </script>
+    <!-- Animated Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="lang-selector">
+            <button class="lang-btn" data-lang="tr">TR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+        </div>
+        <div class="auth-btns" id="auth-btns">
+            <button class="glass-btn auth-btn" id="nav-login-btn" data-i18n="login">Giriş Yap</button>
+            <button class="glass-btn primary-btn auth-btn" id="nav-signup-btn" data-i18n="signup" style="padding: 10px 24px; font-size: 14px;">Hesap Oluştur</button>
+        </div>
+        <div class="user-profile hidden" id="user-profile">
+            <div class="user-info">
+                <i class="ph-fill ph-user-circle"></i>
+                <span id="user-name-display">Kullanıcı</span>
+            </div>
+            <button class="glass-btn" id="logout-btn" data-i18n="logout" style="padding: 8px 16px; font-size: 13px;">Çıkış Yap</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Sidebar for Genres -->
+        <aside class="sidebar glass-panel">
+            <div class="brand" id="brand-logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
+                <i class="ph-fill ph-planet"></i>
+                <h1>yourfavgenre</h1>
+            </div>
+            <div class="genres-container">
+                <!-- Utility Navigation -->
+                <ul class="genres-list" style="margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">
+                    <li id="favorites-nav-btn" class="genre-item special-item">
+                        <i class="ph-fill ph-heart" style="color: var(--accent-secondary);"></i> 
+                        <span data-i18n="sidebar_favorites">Favorilerim</span>
+                    </li>
+                </ul>
+
+                <h2 class="section-title" data-i18n="sidebar_discover">Keşfet</h2>
+                <ul id="genres-list" class="genres-list">
+                    <!-- Genres will be injected via JS -->
+                </ul>
+            </div>
+            
+            <!-- Volume Control -->
+            <div class="volume-control">
+                <i class="ph-fill ph-speaker-high" id="volume-icon"></i>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="1">
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header glass-panel">
+                <div class="header-info">
+                    <h2 id="current-genre-title">Tür Seçin</h2>
+                    <p data-i18n="header_subtitle">En popüler şarkıları keşfedin ve 10 saniye boyunca deneyimleyin.</p>
+                </div>
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" data-i18n="search_placeholder" placeholder="Şarkı veya sanatçı ara..." disabled>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Loader -->
+                <div id="loader" class="loader-container hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="loading">Frekanslar taranıyor...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error-state" class="error-container hidden">
+                    <i class="ph ph-warning-circle"></i>
+                    <p data-i18n="error_msg">Şarkılar yüklenirken bir hata oluştu.</p>
+                    <button id="retry-btn" class="glass-btn" data-i18n="retry">Tekrar Dene</button>
+                </div>
+
+                <!-- Song Grid -->
+                <div id="song-grid" class="song-grid">
+                    <!-- Songs will be injected here -->
+                </div>
+            </div>
+        </main>
+        
+        <!-- Mobile Bottom Nav (Visible only in mobile mode) -->
+        <nav class="mobile-bottom-nav">
+            <div class="bottom-nav-item active" id="mobile-nav-discover" onclick="loadGenre('Pop')">
+                <i class="ph-fill ph-compass"></i>
+                <span data-i18n="sidebar_discover">Keşfet</span>
+            </div>
+            <div class="bottom-nav-item" id="mobile-nav-favorites" onclick="loadFavorites()">
+                <i class="ph ph-heart"></i>
+                <span data-i18n="sidebar_favorites">Favorilerim</span>
+            </div>
+            <div class="bottom-nav-item" id="mobile-nav-profile" onclick="document.getElementById('user-profile').click()">
+                <i class="ph ph-user"></i>
+                <span>Profil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Global Audio Player (Hidden visually, controls via JS) -->
+    <audio id="global-audio-player"></audio>
+
+    <!-- Auth Modals -->
+    <div id="auth-modal-overlay" class="modal-overlay hidden">
+        <div class="modal-container glass-panel">
+            <button id="close-modal-btn" class="close-btn"><i class="ph ph-x"></i></button>
+            
+            <!-- Login Form -->
+            <div id="login-form-container" class="auth-form-container">
+                <h2 data-i18n="modal_login_title">Giriş Yap</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="login-email" data-i18n="lbl_email" placeholder="E-posta" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="login-password" data-i18n="lbl_password" placeholder="Şifre" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn full-width" data-i18n="btn_modal_login">Giriş Yap</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="no_account">Hesabın yok mu?</span> 
+                    <a href="#" id="switch-to-signup" data-i18n="register_now">Şimdi Kayıt Ol</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form-container" class="auth-form-container hidden">
+                <h2 data-i18n="modal_signup_title">Kayıt Ol</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="signup-name" data-i18n="lbl_name" placeholder="Ad Soyad" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="signup-email" data-i18n="lbl_email" placeholder="E-posta" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="signup-password" data-i18n="lbl_password" placeholder="Şifre" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="ph ph-lock-key"></i>
+                        <input type="password" id="signup-confirm-password" data-i18n="lbl_confirm_password" placeholder="Şifre Tekrar" required>
+                    </div>
+                    <button type="submit" class="glass-btn primary-btn full-width" data-i18n="btn_modal_signup">Kayıt Ol</button>
+                </form>
+                <p class="auth-switch">
+                    <span data-i18n="have_account">Zaten hesabın var mı?</span> 
+                    <a href="#" id="switch-to-login" data-i18n="login_now">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Audio Player -->
+    <audio id="audio-player"></audio>
+
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Ensure bottom nav buttons update visually
+        document.addEventListener('DOMContentLoaded', () => {
+            const discoverBtn = document.getElementById('mobile-nav-discover');
+            const favBtn = document.getElementById('mobile-nav-favorites');
+            
+            discoverBtn.addEventListener('click', () => {
+                discoverBtn.classList.add('active');
+                discoverBtn.querySelector('i').classList.replace('ph', 'ph-fill');
+                
+                favBtn.classList.remove('active');
+                favBtn.querySelector('i').classList.replace('ph-fill', 'ph');
+            });
+            
+            favBtn.addEventListener('click', () => {
+                favBtn.classList.add('active');
+                favBtn.querySelector('i').classList.replace('ph', 'ph-fill');
+                
+                discoverBtn.classList.remove('active');
+                discoverBtn.querySelector('i').classList.replace('ph-fill', 'ph');
+            });
+        });
+    </script>
+</body>
+</html>
